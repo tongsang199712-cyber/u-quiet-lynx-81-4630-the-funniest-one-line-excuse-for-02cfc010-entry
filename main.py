@@ -16,6 +16,8 @@ LINE = "Sorry — my alarm rang on time; I negotiated with it like a landlord an
 def main() -> None:
     assert 1 <= len(LINE) <= 120, "gate: entry must be 1-120 characters"
     assert "\n" not in LINE, "brief: exactly one line"
+    assert LINE == " ".join(LINE.split()), "tidy: no stray or doubled spaces"
+    assert LINE.endswith("."), "brief: one complete sentence, full stop included"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
